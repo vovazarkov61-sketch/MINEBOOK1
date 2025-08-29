@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Поддержка автора</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            background-color: #0088cc;
+        }
+        button:hover {
+            background-color: #007bb5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Поддержать автора</h2>
+        <p>Выберите, сколько звёзд вы хотите отправить. Спасибо за вашу поддержку!</p>
+        <button onclick="sendStars(1)">1 ⭐</button>
+        <button onclick="sendStars(5)">5 ⭐</button>
+        <button onclick="sendStars(10)">10 ⭐</button>
+    </div>
+
+    <script>
+        function sendStars(amount) {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.sendInvoice(amount, 'support_' + amount);
+            } else {
+                alert('Эта функция доступна только в Telegram.');
+            }
+        }
+    </script>
+</body>
+</html>
